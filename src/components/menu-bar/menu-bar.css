@@ -1,0 +1,243 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+@import "../../css/z-index.css";
+
+.menu-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+
+    box-sizing: border-box;
+    height: $menu-bar-height;
+
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: $menu-bar-standard-font-size;
+    font-weight: bold;
+    background-color: #4c97ff !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.main-menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-grow: 1;
+    gap: 0.4rem;
+}
+
+.inactive {
+    opacity: 0;
+}
+
+.scratch-logo {
+    height: 1.6rem;
+    vertical-align: middle;
+}
+
+.scratch-logo.clickable {
+    cursor: pointer;
+}
+
+.menu-bar-item {
+    display: flex;
+    text-decoration: none;
+    user-select: none;
+    align-self: center;
+    position: relative;
+    align-items: center;
+    white-space: nowrap;
+    height: $menu-bar-height;
+    border-radius: 0;
+}
+
+.menu-bar-item.hoverable {
+    cursor: pointer;
+}
+
+.menu-bar-item.active,
+.menu-bar-item.hoverable:hover {
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.menu-bar-item.growable {
+    max-width: $menu-bar-item-max-width;
+    flex: 1;
+}
+
+.title-field-growable {
+    flex-grow: 1;
+    width: 2rem;
+}
+
+.file-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.file-group .menu-bar-item {
+    padding: 0 0.55rem;
+}
+
+.menu-bar-menu {
+    margin-top: $menu-bar-height;
+    z-index: $z-index-menu-bar;
+}
+
+.feedback-link {
+    color: #4c97ff;
+    text-decoration: none;
+}
+
+.feedback-button {
+    background-color: #ffffff;
+    color: #111111;
+    height: 34px;
+    border-radius: 2px;
+}
+
+.divider {
+    height: 34px;
+    opacity: 0.35;
+}
+
+.author-info {
+    margin-left: .25rem;
+    margin-right: .6875rem;
+}
+
+.menu-bar-button {
+    height: $menu-bar-button-size;
+    border-radius: 2px;
+}
+
+.remix-button {
+    background-color: $pen-primary;
+}
+
+.remix-button-icon {
+    height: 1.25rem;
+}
+
+.coming-soon >:not(.coming-soon-tooltip) {
+    opacity: 0.5;
+}
+
+.account-info-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.account-info-group .menu-bar-item {
+    margin: 0 .25rem;
+    padding: 0 0.75rem;
+}
+
+.mystuff-icon {
+    margin: 0 .25rem;
+    height: 1rem;
+}
+
+.help-icon {
+    margin: 0 .25rem 0 0;
+}
+
+[dir="rtl"] .help-icon {
+    margin: 0 0 0 .25rem;
+}
+
+.account-nav-menu, .mystuff-button {
+    padding: 0 .25rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.profile-icon {
+    margin: 0 .25rem;
+    width: $menu-bar-button-size;
+    border-radius: 2px;
+}
+
+.dropdown-caret-icon {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+[dir="ltr"] .dropdown-caret-icon {
+    margin-left: .5rem;
+}
+
+[dir="rtl"] .dropdown-caret-icon {
+    margin-right: .5rem;
+}
+
+.disabled {
+    opacity: 0.5;
+}
+
+.mystuff > a {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 45%;
+    padding-right: 10px;
+    padding-left: 10px;
+    width: 30px;
+    overflow: hidden;
+    text-indent: 50px;
+    white-space: nowrap;
+}
+
+.mystuff > a:hover {
+    background-size: 50%;
+}
+
+.mystuff > a {
+    /* background-image: url("/images/mystuff.png"); */
+}
+
+.about-icon {
+    height: 1.25rem;
+    margin: 0.5rem;
+    vertical-align: middle;
+}
+
+.collapsible-label {
+    margin: 0 .25rem;
+}
+
+@media only screen and (max-width: 1124px) {
+    .tutorials-label, .collapsible-label {
+        display: none;
+    }
+
+    .help-icon {
+        margin-right: 0;
+    }
+}
+
+.menu-item-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Sötét módban is kék sáv (minden szülő-osztálytól függetlenül) */
+.menu-bar,
+.menu-bar[class*="menu-bar"] {
+    background-color: #4c97ff !important;
+    background-image: linear-gradient(to bottom, #5ca2ff, #4c97ff) !important;
+    color: #ffffff !important;
+}
+
+.menu-bar input,
+.menu-bar select {
+    border-radius: 2px;
+}

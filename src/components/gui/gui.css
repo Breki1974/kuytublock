@@ -1,0 +1,360 @@
+@import "../../css/units.css";
+@import "../../css/colors.css";
+@import "../../css/z-index.css";
+
+.page-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.body-wrapper {
+    flex-grow: 1;
+    background-color: $ui-primary;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.body-wrapper * {
+    box-sizing: border-box;
+}
+
+.flex-wrapper {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    overflow: hidden;
+}
+
+.editor-wrapper {
+    flex-basis: calc(1024px - 408px - (($space + $stage-standard-border-width) * 2));
+    flex-grow: 1;
+    flex-shrink: 0;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.tab-list {
+    height: $stage-menu-height;
+    width: 250px;
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 0;
+
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 0.80rem;
+
+    margin: 0 !important;
+    border-bottom: 0 !important;
+
+    color: $text-primary;
+}
+
+.tab {
+    flex-grow: 1;
+    height: 80%;
+    margin-bottom: 0;
+
+    border-radius: 2px 2px 0 0 !important;
+    border: 1px solid $ui-black-transparent;
+    box-shadow: none !important;
+    transition: background-color 80ms ease, color 80ms ease;
+
+    padding: 0.125rem 1.25rem 0;
+    font-size: 0.75rem;
+
+    background-color: $ui-tertiary;
+    color: $text-primary-transparent;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    user-select: none;
+    white-space: nowrap;
+}
+
+[dir="ltr"] .tab {
+    margin-left: -0.25rem;
+}
+
+[dir="rtl"] .tab {
+    margin-right: -0.25rem;
+}
+
+[dir="ltr"] .tab:nth-of-type(1) {
+    margin-left: 0;
+}
+
+[dir="rtl"] .tab:nth-of-type(1) {
+    margin-right: 0;
+}
+
+.tab:nth-of-type(1) {
+    z-index: 3;
+}
+.tab:nth-of-type(2) {
+    z-index: 2;
+}
+.tab:nth-of-type(3) {
+    z-index: 1;
+}
+
+.tab:hover {
+    background-color: $ui-primary;
+}
+
+.tab.is-selected {
+    height: 90%;
+    color: $looks-secondary;
+    background-color: $ui-white;
+    border-top: 2px solid #4c97ff !important;
+    box-shadow: none !important;
+    z-index: 4;
+}
+
+.tab img {
+    width: 1.375rem;
+    filter: grayscale(100%);
+}
+
+[dir="ltr"] .tab img {
+    margin-right: 0.125rem;
+}
+
+[dir="rtl"] .tab img {
+    margin-left: 0.125rem;
+}
+
+[dir="rtl"] .tab:nth-of-type(1) img {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .tab:nth-of-type(3) img {
+    transform: scaleX(-1);
+}
+
+.tab.is-selected img {
+    filter: none;
+}
+
+.tab.is-selected:after {
+    display: none;
+}
+
+.tab.is-selected:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: $ui-black-transparent;
+}
+
+.tab.is-selected:focus:after {
+    display: none;
+}
+
+.tabs {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-panel {
+    position: relative;
+    flex-grow: 1;
+    display: none;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.tab-panel.is-selected {
+    display: flex;
+}
+
+.blocks-wrapper {
+    flex-grow: 1;
+    position: relative;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.stage-and-target-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding-left: $space;
+    padding-right: $space;
+    flex-basis: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 0.25rem;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.target-wrapper {
+    display: flex;
+    flex-grow: 1;
+    flex-basis: 0;
+    padding-top: $space;
+    min-height: 0;
+    gap: 0.25rem;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.extension-button-container {
+    width: 3.75rem;
+    height: 3.25rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: $z-index-extension-button;
+    background: $looks-secondary;
+    border: 1px solid $looks-secondary;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: content-box;
+}
+
+$fade-out-distance: 15px;
+
+.extension-button-container:before {
+    display: none;
+}
+
+.extension-button {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    user-select: none;
+}
+
+.extension-button-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+[dir="rtl"] .extension-button-icon {
+    transform: scaleX(-1);
+}
+
+.extension-button > div {
+    margin-top: 0;
+}
+
+.watermark {
+    position: absolute;
+    top: 1.25rem;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+[dir="ltr"] .watermark {
+    right: 1.25rem;
+}
+
+[dir="rtl"] .watermark {
+    left: 1.25rem;
+}
+
+.menu-bar-position {
+    position: relative;
+    z-index: $z-index-menu-bar;
+}
+
+.alerts-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    z-index: $z-index-alerts;
+    position: absolute;
+    margin-top: $menu-bar-height;
+    pointer-events: none;
+}
+
+:global(.ReactModal__Body--open) {
+    overflow: hidden;
+}
+
+.fullscreen-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+}
+
+/* KuytuBlock flat/Metro turbo (Aero-mentes) */
+.blocklyToolboxDiv,
+.blocklyFlyoutBackground,
+[class*="sprite-selector_sprite-selector"],
+[class*="stage-selector_stage-selector"],
+[class*="card_card"],
+[class*="modal_modal-content"],
+[class*="library_library-scroll-grid"] > div,
+[class*="gui_extension-button-container"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="sprite-selector_sprite-selector"],
+[class*="stage-selector_stage-selector"] {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+button,
+input,
+select,
+[class*="input_input-form"] {
+    border-radius: 2px !important;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.45);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.7);
+}
+
+/* Tálca / Táska sáv: lapos, szögletes, Aero-mentes */
+[class*="backpack_backpack-container"],
+[class*="backpack_backpack-header"],
+[class*="backpack_backpack-list"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="backpack_backpack-header"] {
+    background-color: #1f1f1f !important;
+    color: #ffffff !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Jobb alsó kerek '=' gomb szögletesítése */
+[class*="gui_flex-wrapper"] svg circle,
+[class*="backpack_backpack-container"] [class*="button"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
